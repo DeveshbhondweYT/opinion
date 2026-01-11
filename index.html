@@ -1,0 +1,405 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unsaid Feelings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+.lock-screen{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top, rgba(255,105,180,0.35), transparent 60%),
+    linear-gradient(180deg,#120018,#2b0033,#3d004d,#120018);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.lock-box{
+  background:rgba(255,255,255,0.12);
+  padding:40px;
+  border-radius:28px;
+  text-align:center;
+  backdrop-filter:blur(15px);
+  box-shadow:0 30px 60px rgba(0,0,0,0.5);
+}
+
+.lock-box h2{
+  font-family:'Playfair Display',serif;
+  color:#ffd1e8;
+  margin-bottom:15px;
+}
+
+.lock-box p{
+  margin-bottom:20px;
+  opacity:0.9;
+}
+
+.lock-box input{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  outline:none;
+  margin-bottom:15px;
+  font-size:1rem;
+}
+
+.lock-box button{
+  padding:12px 25px;
+  border:none;
+  border-radius:20px;
+  background:#ff7eb3;
+  color:#120018;
+  font-weight:500;
+  cursor:pointer;
+}
+
+.lock-error{
+  color:#ff9acb;
+  margin-top:10px;
+  display:none;
+}
+
+.site-content{
+  display:none;
+}
+
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(255,105,180,0.35), transparent 60%),
+    linear-gradient(180deg,#120018,#2b0033,#3d004d,#120018);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+.particles span{
+  position:fixed;
+  width:6px;height:6px;
+  background:#ff9acb;
+  border-radius:50%;
+  animation: float 10s linear infinite;
+  opacity:0.4;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh)}
+  to{transform:translateY(-10vh)}
+}
+
+.hearts{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:1.6rem;
+  color:#ff7eb3;
+  animation:heartFloat 4s infinite;
+}
+
+@keyframes heartFloat{
+  0%{opacity:0;transform:translate(-50%,20px)}
+  50%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-80px)}
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+#typewriter{
+  font-family:'Playfair Display',serif;
+  font-size:3.6rem;
+  white-space:nowrap;
+  overflow:hidden;
+  border-right:3px solid #ff7eb3;
+  animation:blink 0.8s infinite;
+}
+
+@keyframes blink{
+  0%{border-color:transparent}
+  50%{border-color:#ff7eb3}
+  100%{border-color:transparent}
+}
+
+.hero h3{
+  margin-top:14px;
+  color:#ffb6d9;
+  font-family:'Playfair Display',serif;
+}
+
+.hero p{
+  margin-top:18px;
+  font-size:1.2rem;
+  opacity:0.9;
+}
+
+.card{
+  width:90%;
+  max-width:780px;
+  margin:60px auto;
+  background:rgba(255,255,255,0.12);
+  border-radius:24px;
+  padding:30px;
+  backdrop-filter:blur(16px);
+  box-shadow:0 35px 70px rgba(0,0,0,0.5);
+  opacity:0;
+  transform:translateY(70px) scale(0.95);
+  transition:1s ease;
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+.card:hover{
+  transform:scale(1.03);
+}
+
+.card h2{
+  font-family:'Playfair Display',serif;
+  color:#ffd1e8;
+  margin-bottom:10px;
+}
+
+.story-img{
+  width:100%;
+  max-height:300px;
+  object-fit:contain;
+  border-radius:18px;
+  margin-bottom:18px;
+  animation:softFloat 6s infinite;
+}
+
+@keyframes softFloat{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+  100%{transform:translateY(0)}
+}
+
+.beat{
+  animation:beat 1.6s infinite;
+}
+
+@keyframes beat{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+
+.final{
+  text-align:center;
+  padding:110px 20px;
+}
+
+.final h2{
+  font-family:'Playfair Display',serif;
+  font-size:2.3rem;
+  margin-bottom:18px;
+}
+
+.final p{
+  font-size:1.15rem;
+  line-height:1.9;
+}
+
+.decision{
+  max-width:720px;
+  margin:50px auto;
+  padding:38px;
+  background:linear-gradient(135deg,rgba(255,182,193,0.18),rgba(255,105,180,0.1));
+  border-radius:28px;
+  box-shadow:
+    0 0 30px rgba(255,105,180,0.25),
+    inset 0 0 20px rgba(255,182,193,0.15);
+  animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+  from{box-shadow:0 0 20px rgba(255,105,180,0.3)}
+  to{box-shadow:0 0 40px rgba(255,105,180,0.6)}
+}
+
+.decision h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.7rem;
+  color:#ffd1e8;
+  margin-bottom:15px;
+}
+
+.decision p{
+  font-size:1.05rem;
+  line-height:1.9;
+}
+
+@media(max-width:768px){
+  #typewriter{font-size:2.5rem}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 PASSWORD SCREEN -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-box">
+    <h2>💗 Private</h2>
+    <p>Please enter the password</p>
+    <input type="password" id="passwordInput" placeholder="Password">
+    <button onclick="unlockSite()">Open</button>
+    <div class="lock-error" id="lockError">Incorrect password</div>
+  </div>
+</div>
+
+<!-- 🌸 SITE CONTENT (UNCHANGED) -->
+<div class="site-content" id="siteContent">
+
+<div class="particles">
+  <span style="left:10%;animation-duration:12s"></span>
+  <span style="left:30%;animation-duration:9s"></span>
+  <span style="left:50%;animation-duration:11s"></span>
+  <span style="left:70%;animation-duration:8s"></span>
+  <span style="left:90%;animation-duration:10s"></span>
+</div>
+
+<div class="hearts">💗 💗 💗</div>
+
+<section class="hero">
+  <h1 id="typewriter"></h1>
+  <h3>A Timeline from the Heart</h3>
+  <p>Some feelings are never planned…<br>They just happen 💗</p>
+</section>
+
+<section>
+
+<div class="card">
+  <img src="images/first-look.png" class="story-img">
+  <h2>July 2025 — First Look</h2>
+  <p>First look… first feeling… something special</p>
+</div>
+
+<div class="card">
+  <img src="images/first-dm.png" class="story-img">
+  <h2>18 July 2025 — First Slack DM</h2>
+  <p>“Can you please logout my account?”</p>
+  <p>A simple message, but an unforgettable moment</p>
+</div>
+
+<div class="card">
+  <img src="images/linkedin.png" class="story-img">
+  <h2>21 July 2025 — LinkedIn</h2>
+  <p>First connection sent from GC… then I decided to control my feelings</p>
+</div>
+
+<div class="card">
+  <img src="images/memories.png" class="story-img">
+  <h2>After 7 Years</h2>
+  <p>Ex-gf chi aathvan aali… pn career ani family hoti first priority, so feelings punha control kelya</p>
+</div>
+
+<div class="card beat">
+  <img src="images/memories.png" class="story-img">
+  <h2>November Memories</h2>
+  <p>Honest feelings punha ekda tumchyasathi aalya… ani tya veles control nahi zala</p>
+  <p>Pn pahilya priorities na ignore n karta, tya feelings sobat jagaycha nirnay ghetla</p>
+</div>
+
+<div class="card">
+  <img src="images/what-i-tried.png" class="story-img">
+  <h2>What I Tried…</h2>
+  <ul>
+    <li>As much as possible, tried to talk and understand you better</li>
+    <li>Tumchya aavdi samjun ghyayla ani purn karnyacha prayatna</li>
+    <li>Tumchi kaalji ghyayla</li>
+    <li>Tumhala samjun ghyayla</li>
+  </ul>
+</div>
+
+<div class="card">
+  <img src="images/secret-santa.png" class="story-img">
+  <h2>25 December 2025 — Secret Santa</h2>
+  <p>Coincidentally, Secret Santa sathi tumchach nav majhya kade aala<br><b>To: Prerana Rajput</b></p>
+</div>
+
+<div class="card beat">
+  <img src="images/ganpati.png" class="story-img">
+  <h2>22 January 2025 — Ganesha Birthday</h2>
+  <p>Bappa’s birthday chya nimittane… manapasun feelings share karto ahe ani yawar tumch honest opinion gheto ahe</p>
+</div>
+
+</section>
+
+<section class="final">
+  <h2>At the End…</h2>
+  <p>
+    Just honesty…<br>
+    Just respect…<br>
+    Just feelings placed gently in front of you 💗
+  </p>
+
+  <div class="decision">
+    <h3>💌 Your Decision Matters</h3>
+    <p>
+      This is not pressure<br>
+      This is not expectation<br><br>
+      Whatever you feel — yes, no or maybe —<br>
+      I will respect it completely<br><br>
+      Your comfort, happiness<br>
+      and peace of mind matter the most
+    </p>
+  </div>
+</section>
+
+</div>
+
+<script>
+const correctPassword = "bappa"; 
+
+function unlockSite(){
+  const input = document.getElementById("passwordInput").value;
+  if(input === correctPassword){
+    document.getElementById("lockScreen").style.display="none";
+    document.getElementById("siteContent").style.display="block";
+    startTypewriter();
+  }else{
+    document.getElementById("lockError").style.display="block";
+  }
+}
+
+const text = "Unsaid Feelings";
+let i = 0;
+function startTypewriter(){
+  if(i < text.length){
+    document.getElementById("typewriter").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(startTypewriter, 140);
+  }
+}
+
+const cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+  cards.forEach(card=>{
+    if(card.getBoundingClientRect().top<window.innerHeight-80){
+      card.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
